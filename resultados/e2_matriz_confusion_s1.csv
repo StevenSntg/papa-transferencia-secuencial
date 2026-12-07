@@ -1,0 +1,8 @@
+,Bacteria,Fungi,Healthy,Nematode,Pest,Phytopthora,Virus
+Bacteria,249,1,3,0,1,1,0
+Fungi,3,264,2,1,35,14,14
+Healthy,0,2,82,0,2,0,4
+Nematode,0,6,0,22,2,0,0
+Pest,0,20,25,0,206,6,13
+Phytopthora,0,20,1,0,10,107,0
+Virus,3,9,30,0,4,4,190

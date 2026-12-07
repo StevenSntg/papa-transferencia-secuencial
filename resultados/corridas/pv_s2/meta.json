@@ -1,0 +1,24 @@
+{
+ "corrida": "pv_s2",
+ "estrategia": "pv",
+ "semilla": 2,
+ "clases": [
+  "Potato___Early_blight",
+  "Potato___Late_blight",
+  "Potato___healthy"
+ ],
+ "segundos_entrenamiento": 222.3,
+ "epocas_cabeza": 5,
+ "epocas_ajuste": 16,
+ "mejor_epoca_ajuste": 6,
+ "pesos_por_clase": {
+  "Potato___Early_blight": 0.7171000242233276,
+  "Potato___Late_blight": 0.7171000242233276,
+  "Potato___healthy": 4.735799789428711
+ },
+ "exactitud_validacion": 1.0,
+ "f1_macro_validacion": 1.0,
+ "exactitud_prueba": 1.0,
+ "f1_macro_prueba": 1.0,
+ "fecha_fin": "2026-12-07T18:00:32"
+}

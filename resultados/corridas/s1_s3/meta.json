@@ -1,0 +1,32 @@
+{
+ "corrida": "s1_s3",
+ "estrategia": "s1",
+ "semilla": 3,
+ "clases": [
+  "Bacteria",
+  "Fungi",
+  "Healthy",
+  "Nematode",
+  "Pest",
+  "Phytopthora",
+  "Virus"
+ ],
+ "segundos_entrenamiento": 444.5,
+ "epocas_cabeza": 5,
+ "epocas_ajuste": 28,
+ "mejor_epoca_ajuste": 18,
+ "pesos_por_clase": {
+  "Bacteria": 0.7558000087738037,
+  "Fungi": 0.5821999907493591,
+  "Healthy": 2.169600009918213,
+  "Nematode": 6.416399955749512,
+  "Pest": 0.7163000106811523,
+  "Phytopthora": 1.3897000551223755,
+  "Virus": 0.8151000142097473
+ },
+ "exactitud_validacion": 0.8783,
+ "f1_macro_validacion": 0.8716,
+ "exactitud_prueba": 0.8274,
+ "f1_macro_prueba": 0.8152,
+ "fecha_fin": "2026-12-07T18:44:08"
+}

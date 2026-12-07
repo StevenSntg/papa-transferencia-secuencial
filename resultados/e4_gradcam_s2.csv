@@ -1,0 +1,15 @@
+estrategia,semilla,tipo,clase_real,prediccion,archivo,probabilidad
+s2,1,acierto,Bacteria,Bacteria,20230815_114052.jpg,1.0
+s2,1,error,Bacteria,Healthy,20230815_122418.jpg,0.784
+s2,1,acierto,Fungi,Fungi,20230816_120944.jpg,0.9996
+s2,1,error,Fungi,Pest,20230816_143423.jpg,0.9971
+s2,1,acierto,Healthy,Healthy,20230816_121144.jpg,1.0
+s2,1,error,Healthy,Pest,20230802_121046.jpg,0.9318
+s2,1,acierto,Nematode,Nematode,20230815_151412.jpg,1.0
+s2,1,error,Nematode,Pest,20230712_155420.jpg,0.9589
+s2,1,acierto,Pest,Pest,20230922_163520.jpg,1.0
+s2,1,error,Pest,Phytopthora,IMG_0355.JPG,0.9877
+s2,1,acierto,Phytopthora,Phytopthora,20230802_125412.jpg,1.0
+s2,1,error,Phytopthora,Fungi,20230802_110909.jpg,0.9983
+s2,1,acierto,Virus,Virus,20230816_121409.jpg,0.9999
+s2,1,error,Virus,Healthy,20230712_155104.jpg,0.9922

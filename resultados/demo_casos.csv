@@ -1,0 +1,6 @@
+caso,descripcion,esperada,predicha,probabilidad,acierta,top3
+1,"Campo · tizón tardío (Phytophthora), clase comparable con PlantVillage",Phytophthora,Phytophthora,0.696,True,"Phytophthora 0.70, Hongos 0.30, Nematodos 0.00"
+2,"Campo · hoja sana, clase comparable con PlantVillage",Sana,Sana,0.852,True,"Sana 0.85, Plagas 0.15, Hongos 0.00"
+3,"Campo · hongos, la clase más frecuente",Hongos,Hongos,1.0,True,"Hongos 1.00, Plagas 0.00, Phytophthora 0.00"
+4,"Caso límite · nematodos, la clase más rara (10 fotos de prueba)",Nematodos,Nematodos,0.999,True,"Nematodos 1.00, Sana 0.00, Hongos 0.00"
+5,Caso atípico · foto de laboratorio (PlantVillage) que el modelo de campo nunca vio,Phytophthora,Phytophthora,0.955,True,"Phytophthora 0.96, Hongos 0.04, Plagas 0.00"

@@ -18,25 +18,25 @@ depurada frente a la aleatoria (E3) y el análisis de errores con Grad-CAM (E4).
 | Ruta | Qué es |
 |---|---|
 | `Modelo_Investigacion.ipynb` | Cuaderno principal: datos, preprocesamiento, modelo, entrenamiento, evaluación de E1–E4 y **DEMO** |
-| `requirements.txt` | Librerías y versiones |
+| `requirements.txt` | Librerías con las versiones exactas de la corrida |
 | `scripts/descargar_datasets.py` | Descarga los dos conjuntos de fuentes públicas y verifica el SHA-256 de cada imagen |
 | `scripts/auditar_y_particionar.py` | Auditoría de duplicados (SHA-256 y dHash) y particiones 70/15/15 |
 | `scripts/crear_cache.py` | Genera fuera de Colab la caché de imágenes 224 × 224 (alternativa si Mendeley bloquea la descarga) |
 | `scripts/preparar_demo.py` | Copia a `demo/` las cinco fotos de la DEMO (todas de la partición de prueba) |
 | `particiones/` | Particiones de referencia (`campo_particion.csv`, `laboratorio_particion.csv`) y su resumen |
 | `demo/` | Fotos de la DEMO y `casos_demo.csv` con la salida esperada de cada una |
-| `resultados/` | Métricas, predicciones y figuras de la corrida que respalda el artículo (se agrega tras la corrida) |
+| `resultados/` | Métricas, predicciones por corrida, figuras y entorno de la corrida del 07-12-2026 que respalda el artículo |
 
 ## Requisitos de ejecución
 
 | Elemento | Valor |
 |---|---|
 | Entorno | Google Colab (recomendado) o Jupyter local |
-| Python | 3.10 o superior (la versión exacta de la corrida queda en `resultados/entorno.json`) |
+| Python | 3.10 o superior; la corrida del artículo usó Python 3.13.16, TensorFlow 2.21.0 y Keras 3.13.2 (`resultados/entorno.json`) |
 | Hardware | **GPU** (T4 de Colab). En CPU el entrenamiento completo tardaría días; solo sirve el modo de prueba |
 | RAM | unos 6 GB |
 | Disco | unos 2 GB en Google Drive (caché de imágenes y 15 modelos de ~72 MB) más 0,8 GB temporales en Colab |
-| Tiempo | entre 1,5 y 3 h para la corrida completa con GPU T4 (estimación; el tiempo real queda en `resultados/entorno.json`) |
+| Tiempo | unas 2 h con GPU T4: la corrida del artículo sumó 113 min de entrenamiento en sus 15 corridas (121 min de sesión) |
 | Librerías | TensorFlow / Keras 3, NumPy, pandas, scikit-learn, SciPy, Matplotlib, Pillow (ver `requirements.txt`) |
 
 ## Datos
@@ -90,6 +90,24 @@ La sección 13 del cuaderno carga el modelo guardado, **sin reentrenar**, y clas
 de clases frecuentes, un caso límite (nematodos, la clase más rara) y un caso atípico (una foto de PlantVillage).
 También muestra dos errores controlados (archivo inexistente y archivo que no es una imagen). Si el modelo no está
 en Drive, lo descarga de la *release* `modelo-v1` de este repositorio.
+
+## Resultados de la corrida del artículo
+
+Prueba de campo de 452 fotos (partición depurada), media ± desviación estándar de tres semillas:
+
+| Estrategia | F1 macro (%) | Exactitud (%) |
+|---|---|---|
+| S0 · desde cero | 57,8 ± 3,3 | 59,7 ± 3,6 |
+| S1 · ImageNet (línea base) | 81,6 ± 0,8 | 82,6 ± 0,5 |
+| S2 · ImageNet → PlantVillage → campo (propuesta) | 78,6 ± 0,4 | 80,5 ± 1,1 |
+
+- **E1:** el modelo de PlantVillage pasa de 100,0 % de exactitud en laboratorio a 64,4 % en campo (brecha de 35,6 pp).
+- **E2:** la transferencia secuencial no mejora a la directa (−3,0 pp de F1 macro, IC 95 %: −5,5 a −0,8 pp); ImageNet
+  aporta 23,9 pp frente a entrenar desde cero.
+- **E3:** una partición aleatoria sin depurar eleva el F1 macro en 2,5 pp (84,1 %).
+- **DEMO:** el modelo de la DEMO (S1, semilla 3, mayor F1 macro de validación) acierta los cinco casos.
+
+Todas las cifras salen de `resultados/resumen.json`.
 
 ## Configuración del modelo
 

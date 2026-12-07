@@ -1,0 +1,20 @@
+{
+ "fecha_inicio": "2026-12-07T17:11:54",
+ "entorno": "Google Colab",
+ "sistema": "Linux-6.6.159+-x86_64-with-glibc2.39",
+ "python": "3.13.16",
+ "gpu": "Tesla T4, 15360 MiB",
+ "versiones": {
+  "tensorflow": "2.21.0",
+  "keras": "3.13.2",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scikit-learn": "1.6.1",
+  "scipy": "1.16.3",
+  "matplotlib": "3.10.0",
+  "pillow": "11.3.0"
+ },
+ "ram_gb": 12.7,
+ "minutos_entrenamiento_sesion": 121.3,
+ "fecha_fin": "2026-12-07T19:14:59"
+}

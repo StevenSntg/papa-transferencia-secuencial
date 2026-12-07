@@ -1,0 +1,644 @@
+{
+ "modo": "completo",
+ "pendientes": [],
+ "config": {
+  "tam_imagen": 224,
+  "lote": 32,
+  "dropout": 0.2,
+  "lr_cabeza": 0.001,
+  "epocas_cabeza": 5,
+  "lr_ajuste": 0.0001,
+  "epocas_ajuste": 50,
+  "lr_cero": 0.001,
+  "epocas_cero": 100,
+  "paciencia": 10,
+  "semillas": [
+   1,
+   2,
+   3
+  ],
+  "semilla_particion": 42,
+  "remuestreos": 2000,
+  "precision_mixta": true
+ },
+ "e1": {
+  "n_prueba_laboratorio": 323,
+  "n_campo_comparables": 1248,
+  "exactitud_laboratorio": {
+   "media": 1.0,
+   "de": 0.0,
+   "por_semilla": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "exactitud_campo": {
+   "media": 0.6442,
+   "de": 0.0098,
+   "por_semilla": [
+    0.6554,
+    0.6402,
+    0.637
+   ]
+  },
+  "brecha_pp": {
+   "media": 35.5769,
+   "de": 0.9846,
+   "por_semilla": [
+    34.4551,
+    35.9776,
+    36.2981
+   ],
+   "ic95": [
+    33.5463,
+    37.7404
+   ]
+  },
+  "por_clase": {
+   "Tizón temprano": {
+    "Sensibilidad laboratorio": 1.0,
+    "Sensibilidad campo": 0.6117,
+    "Diferencia (pp)": 38.8288
+   },
+   "Tizón tardío": {
+    "Sensibilidad laboratorio": 1.0,
+    "Sensibilidad campo": 0.7821,
+    "Diferencia (pp)": 21.7907
+   },
+   "Sana (lab.)": {
+    "Sensibilidad laboratorio": 1.0,
+    "Sensibilidad campo": 0.5511,
+    "Diferencia (pp)": 44.8911
+   }
+  },
+  "matriz_confusion_campo_suma_semillas": {
+   "clases": [
+    "Potato___Early_blight",
+    "Potato___Late_blight",
+    "Potato___healthy"
+   ],
+   "filas_reales": [
+    [
+     1358,
+     732,
+     130
+    ],
+    [
+     194,
+     725,
+     8
+    ],
+    [
+     192,
+     76,
+     329
+    ]
+   ]
+  }
+ },
+ "e2": {
+  "estrategias": {
+   "s0": {
+    "estrategia": "S0 · desde cero",
+    "semillas": 3,
+    "f1_macro": {
+     "media": 0.5776,
+     "de": 0.0328,
+     "por_semilla": [
+      0.548,
+      0.5721,
+      0.6129
+     ]
+    },
+    "f1_macro_ic95": [
+     0.5264,
+     0.6207
+    ],
+    "exactitud": {
+     "media": 0.5966,
+     "de": 0.0358,
+     "por_semilla": [
+      0.5642,
+      0.5907,
+      0.635
+     ]
+    },
+    "f1_macro_validacion": {
+     "media": 0.6403,
+     "de": 0.0115,
+     "por_semilla": [
+      0.6344,
+      0.633,
+      0.6535
+     ]
+    },
+    "minutos_por_corrida": 15.3
+   },
+   "s1": {
+    "estrategia": "S1 · transferencia directa",
+    "semillas": 3,
+    "f1_macro": {
+     "media": 0.8162,
+     "de": 0.008,
+     "por_semilla": [
+      0.8088,
+      0.8248,
+      0.8152
+     ]
+    },
+    "f1_macro_ic95": [
+     0.7668,
+     0.8536
+    ],
+    "exactitud": {
+     "media": 0.826,
+     "de": 0.0046,
+     "por_semilla": [
+      0.8208,
+      0.8296,
+      0.8274
+     ]
+    },
+    "f1_macro_validacion": {
+     "media": 0.8538,
+     "de": 0.0205,
+     "por_semilla": [
+      0.8585,
+      0.8314,
+      0.8716
+     ]
+    },
+    "minutos_por_corrida": 6.2
+   },
+   "s2": {
+    "estrategia": "S2 · transferencia secuencial",
+    "semillas": 3,
+    "f1_macro": {
+     "media": 0.786,
+     "de": 0.0039,
+     "por_semilla": [
+      0.7858,
+      0.7822,
+      0.7899
+     ]
+    },
+    "f1_macro_ic95": [
+     0.7397,
+     0.8214
+    ],
+    "exactitud": {
+     "media": 0.8046,
+     "de": 0.0105,
+     "por_semilla": [
+      0.8164,
+      0.8009,
+      0.7965
+     ]
+    },
+    "f1_macro_validacion": {
+     "media": 0.8502,
+     "de": 0.0254,
+     "por_semilla": [
+      0.8787,
+      0.8418,
+      0.8301
+     ]
+    },
+    "minutos_por_corrida": 4.8
+   }
+  },
+  "por_clase": {
+   "s0": {
+    "Bacterias": {
+     "precision": 0.8681,
+     "sensibilidad": 0.8549,
+     "f1": 0.8594,
+     "soporte": 85.0
+    },
+    "Hongos": {
+     "precision": 0.6381,
+     "sensibilidad": 0.4444,
+     "f1": 0.5181,
+     "soporte": 111.0
+    },
+    "Sana": {
+     "precision": 0.3146,
+     "sensibilidad": 0.7778,
+     "f1": 0.4444,
+     "soporte": 30.0
+    },
+    "Nematodos": {
+     "precision": 0.4039,
+     "sensibilidad": 0.6333,
+     "f1": 0.4928,
+     "soporte": 10.0
+    },
+    "Plagas": {
+     "precision": 0.5515,
+     "sensibilidad": 0.3889,
+     "f1": 0.4529,
+     "soporte": 90.0
+    },
+    "Phytophthora": {
+     "precision": 0.5601,
+     "sensibilidad": 0.7174,
+     "f1": 0.6229,
+     "soporte": 46.0
+    },
+    "Virus": {
+     "precision": 0.687,
+     "sensibilidad": 0.625,
+     "f1": 0.6529,
+     "soporte": 80.0
+    }
+   },
+   "s1": {
+    "Bacterias": {
+     "precision": 0.9766,
+     "sensibilidad": 0.9765,
+     "f1": 0.9765,
+     "soporte": 85.0
+    },
+    "Hongos": {
+     "precision": 0.8205,
+     "sensibilidad": 0.7928,
+     "f1": 0.806,
+     "soporte": 111.0
+    },
+    "Sana": {
+     "precision": 0.584,
+     "sensibilidad": 0.9111,
+     "f1": 0.7067,
+     "soporte": 30.0
+    },
+    "Nematodos": {
+     "precision": 0.9583,
+     "sensibilidad": 0.7333,
+     "f1": 0.8301,
+     "soporte": 10.0
+    },
+    "Plagas": {
+     "precision": 0.7959,
+     "sensibilidad": 0.763,
+     "f1": 0.778,
+     "soporte": 90.0
+    },
+    "Phytophthora": {
+     "precision": 0.8132,
+     "sensibilidad": 0.7754,
+     "f1": 0.7924,
+     "soporte": 46.0
+    },
+    "Virus": {
+     "precision": 0.8615,
+     "sensibilidad": 0.7917,
+     "f1": 0.824,
+     "soporte": 80.0
+    }
+   },
+   "s2": {
+    "Bacterias": {
+     "precision": 0.9727,
+     "sensibilidad": 0.9765,
+     "f1": 0.9746,
+     "soporte": 85.0
+    },
+    "Hongos": {
+     "precision": 0.8294,
+     "sensibilidad": 0.7447,
+     "f1": 0.7835,
+     "soporte": 111.0
+    },
+    "Sana": {
+     "precision": 0.5384,
+     "sensibilidad": 0.9,
+     "f1": 0.6658,
+     "soporte": 30.0
+    },
+    "Nematodos": {
+     "precision": 0.9048,
+     "sensibilidad": 0.7,
+     "f1": 0.75,
+     "soporte": 10.0
+    },
+    "Plagas": {
+     "precision": 0.7271,
+     "sensibilidad": 0.7481,
+     "f1": 0.737,
+     "soporte": 90.0
+    },
+    "Phytophthora": {
+     "precision": 0.7735,
+     "sensibilidad": 0.7391,
+     "f1": 0.7557,
+     "soporte": 46.0
+    },
+    "Virus": {
+     "precision": 0.8956,
+     "sensibilidad": 0.7833,
+     "f1": 0.8352,
+     "soporte": 80.0
+    }
+   }
+  }
+ },
+ "e2_diferencias_f1": {
+  "s2-s1": {
+   "media": -0.0303,
+   "ic95": [
+    -0.0548,
+    -0.0078
+   ]
+  },
+  "s1-s0": {
+   "media": 0.2386,
+   "ic95": [
+    0.1876,
+    0.2887
+   ]
+  },
+  "s2-s0": {
+   "media": 0.2083,
+   "ic95": [
+    0.1612,
+    0.2541
+   ]
+  }
+ },
+ "e2_mcnemar": [
+  {
+   "par": "S1 vs S0",
+   "semilla": 1,
+   "solo_acierta_primera": 138,
+   "solo_acierta_segunda": 22,
+   "p": 0.0,
+   "p_holm": 0.0
+  },
+  {
+   "par": "S2 vs S0",
+   "semilla": 1,
+   "solo_acierta_primera": 134,
+   "solo_acierta_segunda": 20,
+   "p": 0.0,
+   "p_holm": 0.0
+  },
+  {
+   "par": "S2 vs S1",
+   "semilla": 1,
+   "solo_acierta_primera": 22,
+   "solo_acierta_segunda": 24,
+   "p": 0.883,
+   "p_holm": 0.883
+  },
+  {
+   "par": "S1 vs S0",
+   "semilla": 2,
+   "solo_acierta_primera": 132,
+   "solo_acierta_segunda": 24,
+   "p": 0.0,
+   "p_holm": 0.0
+  },
+  {
+   "par": "S2 vs S0",
+   "semilla": 2,
+   "solo_acierta_primera": 123,
+   "solo_acierta_segunda": 28,
+   "p": 0.0,
+   "p_holm": 0.0
+  },
+  {
+   "par": "S2 vs S1",
+   "semilla": 2,
+   "solo_acierta_primera": 13,
+   "solo_acierta_segunda": 26,
+   "p": 0.05325,
+   "p_holm": 0.05325
+  },
+  {
+   "par": "S1 vs S0",
+   "semilla": 3,
+   "solo_acierta_primera": 120,
+   "solo_acierta_segunda": 33,
+   "p": 0.0,
+   "p_holm": 0.0
+  },
+  {
+   "par": "S2 vs S0",
+   "semilla": 3,
+   "solo_acierta_primera": 106,
+   "solo_acierta_segunda": 33,
+   "p": 0.0,
+   "p_holm": 0.0
+  },
+  {
+   "par": "S2 vs S1",
+   "semilla": 3,
+   "solo_acierta_primera": 16,
+   "solo_acierta_segunda": 30,
+   "p": 0.05408,
+   "p_holm": 0.05408
+  }
+ ],
+ "e3": {
+  "n_prueba": 462,
+  "fotos_prueba_con_copia_exacta_en_entrenamiento": 13,
+  "fotos_prueba_con_casi_duplicado_en_entrenamiento": 4,
+  "fotos_prueba_descartadas_en_la_depuracion": 10,
+  "aleatoria": {
+   "f1_macro": {
+    "media": 0.8411,
+    "de": 0.0206,
+    "por_semilla": [
+     0.8289,
+     0.8295,
+     0.8649
+    ]
+   },
+   "exactitud": {
+    "media": 0.8413,
+    "de": 0.0196,
+    "por_semilla": [
+     0.8268,
+     0.8333,
+     0.8636
+    ]
+   },
+   "f1_macro_ic95": [
+    0.8037,
+    0.8732
+   ]
+  },
+  "depurada": {
+   "f1_macro": {
+    "media": 0.8162,
+    "de": 0.008,
+    "por_semilla": [
+     0.8088,
+     0.8248,
+     0.8152
+    ]
+   },
+   "exactitud": {
+    "media": 0.826,
+    "de": 0.0046,
+    "por_semilla": [
+     0.8208,
+     0.8296,
+     0.8274
+    ]
+   },
+   "f1_macro_ic95": [
+    0.7668,
+    0.8536
+   ]
+  }
+ },
+ "e4_confusiones_principales": [
+  {
+   "estrategia": "s0",
+   "real": "Plagas",
+   "predicha": "Sana",
+   "casos": 72,
+   "fraccion_de_la_clase": 0.2667
+  },
+  {
+   "estrategia": "s0",
+   "real": "Hongos",
+   "predicha": "Plagas",
+   "casos": 49,
+   "fraccion_de_la_clase": 0.1471
+  },
+  {
+   "estrategia": "s0",
+   "real": "Plagas",
+   "predicha": "Hongos",
+   "casos": 46,
+   "fraccion_de_la_clase": 0.1704
+  },
+  {
+   "estrategia": "s0",
+   "real": "Hongos",
+   "predicha": "Sana",
+   "casos": 41,
+   "fraccion_de_la_clase": 0.1231
+  },
+  {
+   "estrategia": "s0",
+   "real": "Hongos",
+   "predicha": "Phytophthora",
+   "casos": 36,
+   "fraccion_de_la_clase": 0.1081
+  },
+  {
+   "estrategia": "s1",
+   "real": "Hongos",
+   "predicha": "Plagas",
+   "casos": 35,
+   "fraccion_de_la_clase": 0.1051
+  },
+  {
+   "estrategia": "s1",
+   "real": "Virus",
+   "predicha": "Sana",
+   "casos": 30,
+   "fraccion_de_la_clase": 0.125
+  },
+  {
+   "estrategia": "s1",
+   "real": "Plagas",
+   "predicha": "Sana",
+   "casos": 25,
+   "fraccion_de_la_clase": 0.0926
+  },
+  {
+   "estrategia": "s1",
+   "real": "Plagas",
+   "predicha": "Hongos",
+   "casos": 20,
+   "fraccion_de_la_clase": 0.0741
+  },
+  {
+   "estrategia": "s1",
+   "real": "Phytophthora",
+   "predicha": "Hongos",
+   "casos": 20,
+   "fraccion_de_la_clase": 0.1449
+  },
+  {
+   "estrategia": "s2",
+   "real": "Hongos",
+   "predicha": "Plagas",
+   "casos": 49,
+   "fraccion_de_la_clase": 0.1471
+  },
+  {
+   "estrategia": "s2",
+   "real": "Plagas",
+   "predicha": "Sana",
+   "casos": 34,
+   "fraccion_de_la_clase": 0.1259
+  },
+  {
+   "estrategia": "s2",
+   "real": "Virus",
+   "predicha": "Sana",
+   "casos": 31,
+   "fraccion_de_la_clase": 0.1292
+  },
+  {
+   "estrategia": "s2",
+   "real": "Phytophthora",
+   "predicha": "Hongos",
+   "casos": 20,
+   "fraccion_de_la_clase": 0.1449
+  },
+  {
+   "estrategia": "s2",
+   "real": "Hongos",
+   "predicha": "Phytophthora",
+   "casos": 17,
+   "fraccion_de_la_clase": 0.0511
+  }
+ ],
+ "corridas_hechas": [
+  "pv_s1",
+  "s1_s1",
+  "s2_s1",
+  "s0_s1",
+  "e3_s1",
+  "pv_s2",
+  "s1_s2",
+  "s2_s2",
+  "s0_s2",
+  "e3_s2",
+  "pv_s3",
+  "s1_s3",
+  "s2_s3",
+  "s0_s3",
+  "e3_s3"
+ ],
+ "corridas_faltantes": [],
+ "tiempos_min": {
+  "pv_s1": 8.7,
+  "s1_s1": 5.6,
+  "s2_s1": 5.6,
+  "s0_s1": 15.1,
+  "e3_s1": 4.8,
+  "pv_s2": 3.7,
+  "s1_s2": 5.5,
+  "s2_s2": 4.3,
+  "s0_s2": 13.0,
+  "e3_s2": 4.8,
+  "pv_s3": 5.9,
+  "s1_s3": 7.4,
+  "s2_s3": 4.5,
+  "s0_s3": 17.8,
+  "e3_s3": 6.0
+ },
+ "modelo_demo": {
+  "corrida": "s1_s3",
+  "criterio": "mayor F1 macro de validación",
+  "f1_macro_validacion": 0.8716
+ }
+}
