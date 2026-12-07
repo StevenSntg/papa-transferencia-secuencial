@@ -21,6 +21,7 @@ depurada frente a la aleatoria (E3) y el análisis de errores con Grad-CAM (E4).
 | `requirements.txt` | Librerías y versiones |
 | `scripts/descargar_datasets.py` | Descarga los dos conjuntos de fuentes públicas y verifica el SHA-256 de cada imagen |
 | `scripts/auditar_y_particionar.py` | Auditoría de duplicados (SHA-256 y dHash) y particiones 70/15/15 |
+| `scripts/crear_cache.py` | Genera fuera de Colab la caché de imágenes 224 × 224 (alternativa si Mendeley bloquea la descarga) |
 | `scripts/preparar_demo.py` | Copia a `demo/` las cinco fotos de la DEMO (todas de la partición de prueba) |
 | `particiones/` | Particiones de referencia (`campo_particion.csv`, `laboratorio_particion.csv`) y su resumen |
 | `demo/` | Fotos de la DEMO y `casos_demo.csv` con la salida esperada de cada una |
@@ -47,7 +48,14 @@ depurada frente a la aleatoria (E3) y el análisis de errores con Grad-CAM (E4).
 
 El cuaderno los descarga solo con `scripts/descargar_datasets.py` (API pública de Mendeley Data y *sparse checkout*
 de GitHub), en `/content/datos/` en Colab o en `../datos/` en local. Después guarda las imágenes redimensionadas a
-224 × 224 en la caché de Drive y no vuelve a descargarlas. Las fotos de `demo/` son cinco imágenes de esos dos
+224 × 224 en la caché de Drive y no vuelve a descargarlas.
+
+**Si Mendeley rechaza la descarga desde Colab** (ocurrió en la corrida del 07-12-2026: el cuaderno se detiene con
+«Siguen faltando 3076 imágenes»), se descargan los datos en una computadora local con
+`python scripts/descargar_datasets.py --destino ../datos`, se genera la caché con
+`python scripts/crear_cache.py <carpeta>` (réplica exacta de la sección 3 del cuaderno) y se copian sus cuatro archivos a
+`MyDrive/TF_Grupo3_RN/cache/`. Al volver a ejecutar, el cuaderno muestra «caché encontrada» y no descarga nada.
+Así se hizo la corrida que respalda el artículo. Las fotos de `demo/` son cinco imágenes de esos dos
 conjuntos y se redistribuyen bajo sus licencias, con la atribución anterior.
 
 ## Credenciales
